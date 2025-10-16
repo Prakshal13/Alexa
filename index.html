@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlexaVerse - The Future of Voice AI Conference</title>
+    <meta name="description" content="Join AlexaVerse, the premier conference for innovators in conversational AI. October 25-27, 2025.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'aurora-dark': '#0D1117',
+                        'aurora-light': '#E6F1FF',
+                        'aurora-accent': '#38BDF8',
+                        'aurora-purple': '#8B5CF6',
+                        'aurora-teal': '#14B8A6',
+                    },
+                    animation: {
+                        'aurora': 'aurora 20s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                        'slide-up': 'slideUp 0.6s ease-out forwards',
+                    },
+                    keyframes: {
+                        aurora: {
+                            '0%, 100%': { 
+                                backgroundPosition: '0% 50%',
+                                transform: 'scale(1) rotate(0deg)'
+                            },
+                            '50%': { 
+                                backgroundPosition: '100% 50%',
+                                transform: 'scale(1.1) rotate(2deg)'
+                            }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(30px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(50px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        }
+                    },
+                    backdropBlur: {
+                        'xs': '2px',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS for Aurora Effects -->
+    <style>
+        .aurora-bg {
+            background: linear-gradient(-45deg, #0D1117, #1e1b4b, #0f172a, #1e293b, #0D1117);
+            background-size: 400% 400%;
+            animation: aurora 20s ease-in-out infinite;
+        }
+        
+        .aurora-gradient {
+            background: linear-gradient(135deg, 
+                rgba(56, 189, 248, 0.1) 0%, 
+                rgba(139, 92, 246, 0.1) 25%, 
+                rgba(20, 184, 166, 0.1) 50%, 
+                rgba(56, 189, 248, 0.1) 75%, 
+                rgba(139, 92, 246, 0.1) 100%);
+            background-size: 400% 400%;
+            animation: aurora 15s ease-in-out infinite;
+        }
+        
+        .glassmorphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glassmorphism-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
+        }
+        
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 40px;
+            background: linear-gradient(to bottom, transparent, #38BDF8);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+        
+        .nav-scrolled {
+            background: rgba(13, 17, 23, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+        }
+    </style>
+</head>
+<body class="font-inter bg-aurora-dark text-aurora-light overflow-x-hidden">
+    
+    <!-- Fixed Navigation Header -->
+    <header id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <!-- Logo -->
+                <div class="text-2xl font-bold">
+                    <span class="text-white">Alexa</span><span class="text-aurora-accent">Verse</span>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#overview" class="text-aurora-light hover:text-aurora-accent transition-colors duration-300">Overview</a>
+                    <a href="#schedule" class="text-aurora-light hover:text-aurora-accent transition-colors duration-300">Schedule</a>
+                    <a href="#register" class="text-aurora-light hover:text-aurora-accent transition-colors duration-300">Register</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden text-aurora-light">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden mt-4 pb-4 border-t border-white/10 hidden">
+                <div class="flex flex-col space-y-4 pt-4">
+                    <a href="#overview" class="text-aurora-light hover:text-aurora-accent transition-colors duration-300">Overview</a>
+                    <a href="#schedule" class="text-aurora-light hover:text-aurora-accent transition-colors duration-300">Schedule</a>
+                    <a href="#register" class="text-aurora-light hover:text-aurora-accent transition-colors duration-300">Register</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen relative flex items-center justify-center aurora-bg overflow-hidden">
+        <!-- Aurora Background Effects -->
+        <div class="absolute inset-0 aurora-gradient"></div>
+        <div class="absolute inset-0 bg-gradient-to-br from-transparent via-aurora-accent/5 to-transparent"></div>
+        
+        <!-- Floating Particles -->
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-aurora-accent/30 rounded-full animate-pulse"></div>
+            <div class="absolute top-3/4 right-1/4 w-1 h-1 bg-aurora-purple/40 rounded-full animate-pulse" style="animation-delay: 1s;"></div>
+            <div class="absolute top-1/2 right-1/3 w-1.5 h-1.5 bg-aurora-teal/30 rounded-full animate-pulse" style="animation-delay: 2s;"></div>
+        </div>
+        
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 fade-in-section">
+                Welcome to the Future of Voice:
+                <span class="text-aurora-accent block mt-2">AlexaVerse</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl mb-8 text-aurora-light/90 fade-in-section" style="animation-delay: 0.2s;">
+                The Premier Conference for Innovators in Conversational AI
+            </p>
+            
+            <div class="mb-8 fade-in-section" style="animation-delay: 0.4s;">
+                <span class="text-lg text-aurora-accent font-medium">October 25-27, 2025</span>
+                <span class="text-aurora-light/70 mx-4">|</span>
+                <span class="text-lg text-aurora-light/90">Virtual & In-Person</span>
+            </div>
+            
+            <button class="bg-aurora-accent text-aurora-dark px-8 py-4 rounded-lg font-semibold text-lg glow-effect hover:scale-105 transition-all duration-300 fade-in-section" style="animation-delay: 0.6s;">
+                Secure Your Spot →
+            </button>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <!-- Event Overview Section -->
+    <section id="overview" class="py-20 px-6">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">What is AlexaVerse?</h2>
+                <p class="text-xl text-aurora-light/80 max-w-3xl mx-auto leading-relaxed">
+                    AlexaVerse is where the world's brightest minds in voice technology and AI converge. 
+                    This 3-day event is your opportunity to learn from industry pioneers, get hands-on 
+                    with cutting-edge tools, and network with the peers who are building tomorrow.
+                </p>
+            </div>
+            
+            <!-- Feature Cards -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="glassmorphism-card rounded-xl p-8 hover:scale-105 transition-all duration-300 fade-in-section group">
+                    <div class="w-16 h-16 bg-aurora-accent/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-aurora-accent/30 transition-colors duration-300">
+                        <i data-lucide="brain-circuit" class="w-8 h-8 text-aurora-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Expert Speakers</h3>
+                    <p class="text-aurora-light/80 leading-relaxed">
+                        Hear from the visionaries and experts shaping the future of AI and voice technology.
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="glassmorphism-card rounded-xl p-8 hover:scale-105 transition-all duration-300 fade-in-section group" style="animation-delay: 0.2s;">
+                    <div class="w-16 h-16 bg-aurora-accent/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-aurora-accent/30 transition-colors duration-300">
+                        <i data-lucide="code" class="w-8 h-8 text-aurora-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Hands-on Workshops</h3>
+                    <p class="text-aurora-light/80 leading-relaxed">
+                        Gain practical skills with the latest voice AI tools and platforms in interactive sessions.
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="glassmorphism-card rounded-xl p-8 hover:scale-105 transition-all duration-300 fade-in-section group" style="animation-delay: 0.4s;">
+                    <div class="w-16 h-16 bg-aurora-accent/20 rounded-lg flex items-center justify-center mb-6 group-hover:bg-aurora-accent/30 transition-colors duration-300">
+                        <i data-lucide="users" class="w-8 h-8 text-aurora-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold mb-4">Global Networking</h3>
+                    <p class="text-aurora-light/80 leading-relaxed">
+                        Connect with a diverse community of professionals and leaders from around the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule" class="py-20 px-6 bg-gradient-to-b from-transparent to-aurora-dark/50">
+        <div class="container mx-auto max-w-4xl">
+            <div class="text-center mb-16 fade-in-section">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Event Schedule</h2>
+                <p class="text-xl text-aurora-light/80 leading-relaxed">
+                    Three days packed with inspiring keynotes, deep-dive workshops, and unique networking opportunities.
+                </p>
+            </div>
+            
+            <!-- Timeline -->
+            <div class="space-y-12">
+                <!-- Day 1 -->
+                <div class="fade-in-section">
+                    <div class="glassmorphism-card rounded-xl p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-aurora-accent/20 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-aurora-accent font-bold text-lg">1</span>
+                            </div>
+                            <h3 class="text-2xl font-bold">Day 1: Foundations & Future</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="text-aurora-accent font-medium w-24 flex-shrink-0">9:00 AM</div>
+                                <div class="ml-6">
+                                    <h4 class="font-semibold text-lg">Opening Keynote: The Voice-First World</h4>
+                                    <p class="text-aurora-light/70">Exploring the paradigm shift towards voice-first interfaces</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-aurora-accent font-medium w-24 flex-shrink-0">10:30 AM</div>
+                                <div class="ml-6">
+                                    <h4 class="font-semibold text-lg">Workshop: Building Your First Voice App</h4>
+                                    <p class="text-aurora-light/70">Hands-on development session for beginners</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-aurora-accent font-medium w-24 flex-shrink-0">1:00 PM</div>
+                                <div class="ml-6">
+                                    <h4 class="font-semibold text-lg">Talk: The Ethics of Conversational AI</h4>
+                                    <p class="text-aurora-light/70">Examining responsible AI development and deployment</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Day 2 -->
+                <div class="fade-in-section" style="animation-delay: 0.2s;">
+                    <div class="glassmorphism-card rounded-xl p-8">
+                        <div class="flex items-center mb-6">
+                            <div class="w-12 h-12 bg-aurora-accent/20 rounded-lg flex items-center justify-center mr-4">
+                                <span class="text-aurora-accent font-bold text-lg">2</span>
+                            </div>
+                            <h3 class="text-2xl font-bold">Day 2: Deep Dive & Design</h3>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <div class="text-aurora-accent font-medium w-24 flex-shrink-0">9:30 AM</div>
+                                <div class="ml-6">
+                                    <h4 class="font-semibold text-lg">Keynote: Designing for Emotion in Voice UI</h4>
+                                    <p class="text-aurora-light/70">Creating emotionally intelligent voice experiences</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <div class="text-aurora-accent font-medium w-24 flex-shrink-0">11:00 AM</div>
+                                <div class="ml-6">
+                                    <h4 class="font-semibold text-lg">Workshop: Advanced NLU & Dialogue Management</h4>
+                                    <p class="text-aurora-light/70">Mastering natural language understanding systems</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6 p-4 bg-aurora-accent/10 rounded-lg border border-aurora-accent/20">
+                            <p class="text-aurora-accent font-medium">...and many more sessions!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register" class="py-20 px-6">
+        <div class="container mx-auto max-w-2xl">
+            <div class="text-center mb-12 fade-in-section">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Join the Revolution</h2>
+                <p class="text-xl text-aurora-light/80 leading-relaxed">
+                    Don't miss out. Register today for early bird pricing and be part of the conversation that defines the future.
+                </p>
+            </div>
+            
+            <!-- Registration Form -->
+            <div class="glassmorphism-card rounded-xl p-8 fade-in-section">
+                <form id="registration-form" class="space-y-6">
+                    <div>
+                        <label for="fullName" class="block text-sm font-medium mb-2">Full Name *</label>
+                        <input 
+                            type="text" 
+                            id="fullName" 
+                            name="fullName" 
+                            required 
+                            class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg focus:border-aurora-accent focus:outline-none transition-colors duration-300"
+                            placeholder="Enter your full name"
+                        >
+                    </div>
+                    
+                    <div>
+                        <label for="email" class="block text-sm font-medium mb-2">Email Address *</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg focus:border-aurora-accent focus:outline-none transition-colors duration-300"
+                            placeholder="Enter your email address"
+                        >
+                    </div>
+                    
+                    <div>
+                        <label for="company" class="block text-sm font-medium mb-2">Company</label>
+                        <input 
+                            type="text" 
+                            id="company" 
+                            name="company" 
+                            class="w-full px-4 py-3 bg-white/5 border border-white/20 rounded-lg focus:border-aurora-accent focus:outline-none transition-colors duration-300"
+                            placeholder="Your company name (optional)"
+                        >
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        class="w-full bg-aurora-accent text-aurora-dark py-4 rounded-lg font-semibold text-lg glow-effect hover:scale-105 transition-all duration-300"
+                    >
+                        Secure My Spot
+                    </button>
+                </form>
+                
+                <!-- Success Message -->
+                <div id="success-message" class="hidden text-center py-8">
+                    <div class="w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check" class="w-8 h-8 text-green-400"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 text-green-400">Thank you for registering!</h3>
+                    <p class="text-aurora-light/80">We look forward to seeing you at AlexaVerse.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 border-t border-white/10">
+        <div class="container mx-auto max-w-6xl">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <!-- Copyright -->
+                <div class="text-aurora-light/60 mb-4 md:mb-0">
+                    © 2025 AlexaVerse. All Rights Reserved.
+                </div>
+                
+                <!-- Social Links -->
+                <div class="flex space-x-6">
+                    <a href="#" class="text-aurora-light/60 hover:text-aurora-accent transition-colors duration-300">
+                        <i data-lucide="twitter" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="text-aurora-light/60 hover:text-aurora-accent transition-colors duration-300">
+                        <i data-lucide="linkedin" class="w-6 h-6"></i>
+                    </a>
+                    <a href="#" class="text-aurora-light/60 hover:text-aurora-accent transition-colors duration-300">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('nav-scrolled');
+            } else {
+                navbar.classList.remove('nav-scrolled');
+            }
+        });
+        
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.fade-in-section').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Form validation and submission
+        document.getElementById('registration-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const form = document.getElementById('registration-form');
+            const successMessage = document.getElementById('success-message');
+            
+            // Reset previous validation states
+            document.querySelectorAll('input').forEach(input => {
+                input.classList.remove('border-red-500');
+            });
+            
+            let isValid = true;
+            
+            // Validate required fields
+            if (!fullName) {
+                document.getElementById('fullName').classList.add('border-red-500');
+                isValid = false;
+            }
+            
+            if (!email) {
+                document.getElementById('email').classList.add('border-red-500');
+                isValid = false;
+            }
+            
+            // Basic email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email && !emailRegex.test(email)) {
+                document.getElementById('email').classList.add('border-red-500');
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Hide form and show success message
+                form.style.display = 'none';
+                successMessage.classList.remove('hidden');
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+        
+        // CTA button click handler
+        document.querySelector('.glow-effect').addEventListener('click', function() {
+            document.getElementById('register').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
